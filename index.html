@@ -245,6 +245,146 @@
         </div>
     </div>
 
+    <!-- MODAL: RIR & PROGRAM INFO ('i' BUTTON) -->
+    <div id="rirModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-zinc-900 border-t sm:border border-slate-200 dark:border-zinc-800 rounded-t-3xl sm:rounded-3xl max-w-xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-3 sticky top-0 bg-white dark:bg-zinc-900 pb-3 border-b border-slate-100 dark:border-zinc-800 z-10">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-500">Program Guide & Autoregulation</span>
+                    <h2 class="text-base sm:text-lg font-extrabold leading-snug mt-0.5">9-Week Periodization & RIR Scale</h2>
+                </div>
+                <button onclick="closeRirModal()" aria-label="Close Info Modal" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-500 hover:text-slate-900 dark:hover:text-white shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- 3-Phase Structure -->
+            <div class="space-y-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">3-Phase Training Structure</h3>
+                <div class="grid grid-cols-1 gap-2 text-xs">
+                    <div class="p-3 rounded-2xl bg-brand-500/10 border border-brand-500/25">
+                        <div class="font-extrabold text-brand-500">Weeks 1–4: Hypertrophy Block (Paused)</div>
+                        <p class="text-slate-600 dark:text-zinc-300 text-[11px] mt-0.5">2-second pauses on main compounds (Bench & Front Squat) to build bottom-end control, tendon stiffness, and muscle volume (8–15 reps).</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+                        <div class="font-extrabold text-emerald-500">Week 5: Unload & Recovery</div>
+                        <p class="text-slate-600 dark:text-zinc-300 text-[11px] mt-0.5">Volume drops to 2 sets per exercise at ~80% load (3–4 RIR) to dissipate accumulated fatigue before heavy strength work.</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                        <div class="font-extrabold text-amber-500">Weeks 6–9: Strength Capacity (Unpaused)</div>
+                        <p class="text-slate-600 dark:text-zinc-300 text-[11px] mt-0.5">Transition to crisp, unpaused compounds (5–8 reps) with longer rest periods (2.5–3 min) to express peak force.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIR Scale Guide -->
+            <div class="space-y-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Reps In Reserve (RIR) Guide</h3>
+                <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 divide-y divide-slate-200 dark:divide-zinc-800 text-xs overflow-hidden">
+                    <div class="p-2.5 bg-slate-50 dark:bg-zinc-950/60 flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-amber-500 shrink-0">3–4 RIR</span>
+                        <span class="text-slate-600 dark:text-zinc-300 text-[11px] text-right">Unload / warm-up effort; 3–4 clean reps left in tank.</span>
+                    </div>
+                    <div class="p-2.5 bg-white dark:bg-zinc-900 flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-brand-500 shrink-0">2–3 RIR</span>
+                        <span class="text-slate-600 dark:text-zinc-300 text-[11px] text-right">Main compound target; crisp bar speed, zero form breakdown.</span>
+                    </div>
+                    <div class="p-2.5 bg-slate-50 dark:bg-zinc-950/60 flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-sky-500 shrink-0">1–2 RIR</span>
+                        <span class="text-slate-600 dark:text-zinc-300 text-[11px] text-right">Accessory supersets; challenging final reps, 1–2 left in tank.</span>
+                    </div>
+                    <div class="p-2.5 bg-white dark:bg-zinc-900 flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-rose-500 shrink-0">0–1 RIR</span>
+                        <span class="text-slate-600 dark:text-zinc-300 text-[11px] text-right">Final set on small isolations (curls, kickbacks, delts, core).</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Superset Execution Rules -->
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 text-xs space-y-1">
+                <div class="font-extrabold text-slate-800 dark:text-zinc-100">Superset Execution (Groups 2 & 3)</div>
+                <p class="text-[11px] text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Perform <strong>Exercise A</strong>, transition immediately (15–20s) to <strong>Exercise B</strong>, then take the prescribed <strong>60–90s rest</strong> before repeating. Keep Group 1 main lifts strictly solo.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: STATS, PROGRESSION CHART & DATA EXPORT ('STATS' BUTTON) -->
+    <div id="progressModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-zinc-900 border-t sm:border border-slate-200 dark:border-zinc-800 rounded-t-3xl sm:rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-3 sticky top-0 bg-white dark:bg-zinc-900 pb-3 border-b border-slate-100 dark:border-zinc-800 z-10">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-500">Analytics & Backup</span>
+                    <h2 class="text-base sm:text-lg font-extrabold leading-snug mt-0.5">9-Week Cycle Progress</h2>
+                </div>
+                <button onclick="closeProgressModal()" aria-label="Close Stats Modal" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-500 hover:text-slate-900 dark:hover:text-white shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Summary KPI Cards -->
+            <div class="grid grid-cols-3 gap-2">
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 text-center">
+                    <span class="block text-[10px] font-bold uppercase text-slate-400 dark:text-zinc-500">Completion</span>
+                    <span id="statCyclePct" class="text-lg font-extrabold text-brand-500 tabular-nums">0%</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 text-center">
+                    <span class="block text-[10px] font-bold uppercase text-slate-400 dark:text-zinc-500">Sets Logged</span>
+                    <span id="statSetsCompleted" class="text-lg font-extrabold text-emerald-500 tabular-nums">0/0</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 text-center">
+                    <span class="block text-[10px] font-bold uppercase text-slate-400 dark:text-zinc-500">Volume (lb)</span>
+                    <span id="statTotalVolume" class="text-lg font-extrabold text-sky-500 tabular-nums">0</span>
+                </div>
+            </div>
+
+            <!-- Compound Progression Chart -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 space-y-2">
+                <div class="flex items-center justify-between flex-wrap gap-1.5">
+                    <span class="text-xs font-extrabold">Group 1 Top Load Trajectory (lb)</span>
+                    <div id="chartLegend" class="flex items-center gap-3 text-[10px] font-bold">
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#ff5722]"></span><span id="legendDay1Label">Bench</span></span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#0ea5e9]"></span><span id="legendDay2Label">Front Squat</span></span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#10b981]"></span><span id="legendDay3Label">Incline</span></span>
+                    </div>
+                </div>
+                <div id="chartContainer" class="w-full overflow-hidden">
+                    <!-- SVG Chart injected dynamically -->
+                </div>
+                <p class="text-[10px] text-slate-400 dark:text-zinc-500 text-center">
+                    Dashed line = Programmed target • Solid dots = Top logged set weight
+                </p>
+            </div>
+
+            <!-- CSV Export & Clipboard Backup -->
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="exportToCSV()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-md shadow-brand-500/20 transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Export CSV</span>
+                </button>
+                <button onclick="copyCSVToClipboard()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 text-xs font-bold border border-slate-200 dark:border-zinc-700 transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    <span>Copy CSV</span>
+                </button>
+            </div>
+
+            <!-- Reset All Cycle Data with Confirmation -->
+            <div class="pt-2 border-t border-slate-100 dark:border-zinc-800">
+                <button id="resetInitialBtn" onclick="showResetConfirm()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition">
+                    Reset All Cycle Logs & Swaps
+                </button>
+                <div id="resetConfirmBox" class="hidden p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-2 text-center">
+                    <p class="text-xs font-bold text-rose-500">Erase all logged weights, reps, notes, and exercise swaps?</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="hideResetConfirm()" class="py-1.5 px-3 rounded-xl bg-slate-200 dark:bg-zinc-800 text-xs font-bold">Cancel</button>
+                        <button onclick="confirmResetData()" class="py-1.5 px-3 rounded-xl bg-rose-500 text-white text-xs font-bold">Yes, Reset All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST NOTIFICATION BANNER -->
     <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
         <div id="toastMessage" class="px-4 py-2 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold shadow-xl">
@@ -2449,6 +2589,19 @@
             const container = document.getElementById('chartContainer');
             if (!container) return;
 
+            // Dynamically reflect swapped Group 1 exercise names in legend
+            const getShortSlotName = (day, fallback) => {
+                const ex = getExercisesFor(activeWeek, day)[0];
+                if (!ex || !ex.isSwapped) return fallback;
+                return ex.name.replace(/^BB\s+|^DB\s+/i, '').split('(')[0].trim();
+            };
+            const l1 = document.getElementById('legendDay1Label');
+            const l2 = document.getElementById('legendDay2Label');
+            const l3 = document.getElementById('legendDay3Label');
+            if (l1) l1.textContent = getShortSlotName(1, 'Bench');
+            if (l2) l2.textContent = getShortSlotName(2, 'Front Squat');
+            if (l3) l3.textContent = getShortSlotName(3, 'Incline');
+
             const weeks = [1, 2, 3, 4, 5, 6, 7, 8, 9];
             const seriesConfig = [
                 { label: 'Bench', color: '#ff5722', day: 1, idx: 0 },
@@ -2456,56 +2609,67 @@
                 { label: 'Incline', color: '#10b981', day: 3, idx: 0 }
             ];
 
-            const width = 460;
-            const height = 180;
-            const padLeft = 34;
+            const width = 480;
+            const height = 185;
+            const padLeft = 36;
             const padRight = 16;
-            const padTop = 16;
+            const padTop = 18;
             const padBottom = 26;
             const plotW = width - padLeft - padRight;
             const plotH = height - padTop - padBottom;
-            const minW = 50;
-            const maxW = 165;
 
-            const xPos = (w) => padLeft + ((w - 1) / 8) * plotW;
-            const yPos = (val) => padTop + plotH - ((val - minW) / (maxW - minW)) * plotH;
-
-            let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto select-none">`;
-
-            // Horizontal grid lines
-            [60, 90, 120, 150].forEach(val => {
-                const y = yPos(val);
-                svg += `<line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>`;
-                svg += `<text x="${padLeft - 6}" y="${y + 3}" text-anchor="end" fill="currentColor" fill-opacity="0.45" font-size="9" font-weight="600">${val}</text>`;
-            });
-
-            // Week X-axis labels
-            weeks.forEach(w => {
-                const x = xPos(w);
-                svg += `<text x="${x}" y="${height - 8}" text-anchor="middle" fill="currentColor" fill-opacity="0.55" font-size="9" font-weight="700">W${w}</text>`;
-            });
-
-            // Plot each compound lift trajectory
-            seriesConfig.forEach(s => {
-                const targetPts = [];
-                const loggedPts = [];
-
-                weeks.forEach(w => {
+            let maxVal = 160;
+            const seriesData = seriesConfig.map(s => {
+                const points = weeks.map(w => {
                     const ex = getExercisesFor(w, s.day)[s.idx];
-                    const targetWeight = ex.weeks[w].weight;
-                    targetPts.push(`${xPos(w)},${yPos(targetWeight)}`);
-
-                    const log = getExerciseLog(w, ex);
-                    const completedWeights = log.sets.filter(set => set.done).map(set => parseFloat(set.weight) || 0);
-                    if (completedWeights.length > 0) {
-                        const topLogged = Math.max(...completedWeights);
-                        loggedPts.push({ x: xPos(w), y: yPos(topLogged) });
+                    const targetW = ex ? (ex.weeks[w]?.weight || 0) : 0;
+                    let loggedW = null;
+                    if (ex) {
+                        const log = getExerciseLog(w, ex);
+                        const doneSets = log.sets.filter(item => item.done);
+                        if (doneSets.length > 0) {
+                            loggedW = Math.max(...doneSets.map(item => parseFloat(item.weight) || 0));
+                        }
                     }
+                    maxVal = Math.max(maxVal, targetW, loggedW || 0);
+                    return { w, targetW, loggedW };
                 });
+                return { ...s, points };
+            });
 
-                svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="4,3" points="${targetPts.join(' ')}"/>`;
-                loggedPts.forEach(pt => {
-                    svg += `<circle cx="${pt.x}" cy="${pt.y}" r="4" fill="${s.color}"/>`;
+            maxVal = Math.ceil(maxVal / 20) * 20;
+            const getX = (w) => padLeft + ((w - 1) / 8) * plotW;
+            const getY = (val) => padTop + plotH - (val / maxVal) * plotH;
+
+            let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto overflow-visible select-none">`;
+
+            // Horizontal gridlines & Y-axis labels
+            for (let i = 0; i <= 4; i++) {
+                const val = Math.round((maxVal / 4) * i);
+                const y = getY(val);
+                svg += `<line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-width="1"/>`;
+                svg += `<text x="${padLeft - 6}" y="${y + 3}" text-anchor="end" fill="currentColor" fill-opacity="0.45" font-size="9" font-weight="600">${val}</text>`;
+            }
+
+            // X-axis week labels
+            weeks.forEach(w => {
+                const x = getX(w);
+                svg += `<text x="${x}" y="${height - 6}" text-anchor="middle" fill="currentColor" fill-opacity="0.55" font-size="9.5" font-weight="700">W${w}</text>`;
+            });
+
+            // Plot programmed dashed lines + solid logged points
+            seriesData.forEach(series => {
+                const targetCoords = series.points.map(p => `${getX(p.w)},${getY(p.targetW)}`).join(' ');
+                svg += `<polyline fill="none" stroke="${series.color}" stroke-opacity="0.4" stroke-width="1.75" stroke-dasharray="3,3" points="${targetCoords}"/>`;
+
+                const loggedPoints = series.points.filter(p => p.loggedW !== null);
+                if (loggedPoints.length > 1) {
+                    const loggedCoords = loggedPoints.map(p => `${getX(p.w)},${getY(p.loggedW)}`).join(' ');
+                    svg += `<polyline fill="none" stroke="${series.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${loggedCoords}"/>`;
+                }
+
+                loggedPoints.forEach(p => {
+                    svg += `<circle cx="${getX(p.w)}" cy="${getY(p.loggedW)}" r="4" fill="${series.color}" stroke="#18181b" stroke-width="1.5"/>`;
                 });
             });
 
@@ -2513,78 +2677,89 @@
             container.innerHTML = svg;
         }
 
-        function buildCSVString() {
-            const rows = [['Week', 'Phase', 'Day', 'Group', 'Exercise', 'Target', 'RIR', 'Set', 'Logged Weight (lb)', 'Logged Reps', 'Completed', 'Notes']];
+        // Generate CSV string across all 9 weeks (incorporating any active swaps)
+        function generateCSVContent() {
+            const rows = [
+                ["Week", "Phase", "Day", "Group", "Exercise", "Swapped From", "Set", "Weight (lb)", "Reps", "Completed", "Notes"]
+            ];
+
             for (let w = 1; w <= 9; w++) {
-                const phase = w <= 4 ? 'Phase 1: Hypertrophy' : (w === 5 ? 'Phase 2: Unload' : 'Phase 3: Strength');
+                const phaseName = w <= 4 ? "Phase 1 Hypertrophy" : (w === 5 ? "Phase 2 Unload" : "Phase 3 Strength");
                 for (let d = 1; d <= 3; d++) {
                     const exercises = getExercisesFor(w, d);
                     exercises.forEach(ex => {
                         const log = getExerciseLog(w, ex);
-                        const spec = ex.weeks[w];
                         log.sets.forEach((s, idx) => {
                             rows.push([
                                 `Week ${w}`,
-                                phase,
+                                phaseName,
                                 `Day ${d}`,
                                 ex.group,
-                                ex.name,
-                                `${spec.sets}x ${spec.targetText}`,
-                                ex.rir[w] || '',
+                                `"${ex.name.replace(/"/g, '""')}"`,
+                                ex.isSwapped ? `"${ex.originalName.replace(/"/g, '""')}"` : "",
                                 idx + 1,
                                 s.weight,
                                 s.reps,
-                                s.done ? 'Yes' : 'No',
-                                log.note || ''
+                                s.done ? "Yes" : "No",
+                                `"${(log.note || "").replace(/"/g, '""')}"`
                             ]);
                         });
                     });
                 }
             }
-            return rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+
+            return rows.map(r => r.join(",")).join("\n");
         }
 
         window.exportToCSV = function() {
-            const csv = buildCSVString();
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const csv = generateCSVContent();
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = '9-Week_Workout_Progression.csv';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", "9_week_workout_tracker_logs.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            showToast('CSV downloaded');
+            showToast("CSV file downloaded");
         };
 
         window.copyCSVToClipboard = function() {
-            const csv = buildCSVString();
-            const textarea = document.createElement('textarea');
+            const csv = generateCSVContent();
+            const textarea = document.createElement("textarea");
             textarea.value = csv;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
             document.body.appendChild(textarea);
             textarea.select();
             try {
-                document.execCommand('copy');
-                showToast('CSV copied to clipboard');
-            } catch (e) {
-                showToast('Unable to copy CSV');
+                document.execCommand("copy");
+                showToast("CSV copied to clipboard");
+            } catch (err) {
+                console.warn("Copy failed:", err);
+                showToast("Unable to copy CSV");
             }
             document.body.removeChild(textarea);
         };
 
+        let toastTimeout = null;
         function showToast(msg) {
-            const banner = document.getElementById('toastBanner');
-            const label = document.getElementById('toastMessage');
-            label.textContent = msg;
-            banner.classList.remove('opacity-0');
-            setTimeout(() => {
-                banner.classList.add('opacity-0');
-            }, 1800);
+            const banner = document.getElementById("toastBanner");
+            const text = document.getElementById("toastMessage");
+            if (!banner || !text) return;
+            text.textContent = msg;
+            banner.classList.remove("opacity-0");
+            banner.classList.add("opacity-100");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.remove("opacity-100");
+                banner.classList.add("opacity-0");
+            }, 2200);
         }
 
         // =========================================================================
-        // 8. BOOTSTRAP APPLICATION
+        // 7. APP BOOTSTRAP
         // =========================================================================
         initTheme();
         renderWeekSelector();
