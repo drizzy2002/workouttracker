@@ -91,10 +91,10 @@
                             <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-brand-500 to-amber-500 bg-clip-text text-transparent">
                                 9-WEEK CYCLE
                             </h1>
-                            <span id="syncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-zinc-800 text-zinc-400">
+                            <button onclick="openSyncModal()" id="syncBadge" aria-label="Open Cloud Sync Settings" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 transition active:scale-95">
                                 <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                <span id="syncText">Connecting...</span>
-                            </span>
+                                <span id="syncText">Sync</span>
+                            </button>
                         </div>
                         <p id="phaseSubtitle" class="text-xs font-medium text-slate-500 dark:text-zinc-400">
                             Phase 1: Hypertrophy Block
@@ -389,6 +389,74 @@
     <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
         <div id="toastMessage" class="px-4 py-2 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold shadow-xl">
             Saved
+        </div>
+    </div>
+
+    <!-- MODAL: CROSS-DEVICE CLOUD SYNC & BACKUP -->
+    <div id="syncModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-zinc-900 border-t sm:border border-slate-200 dark:border-zinc-800 rounded-t-3xl sm:rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-3 sticky top-0 bg-white dark:bg-zinc-900 pb-3 border-b border-slate-100 dark:border-zinc-800 z-10">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-500">Multi-Device Persistence</span>
+                    <h2 class="text-base sm:text-lg font-extrabold leading-snug mt-0.5">Cloud Sync & Device Backup</h2>
+                </div>
+                <button onclick="closeSyncModal()" aria-label="Close Sync Modal" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-500 hover:text-slate-900 dark:hover:text-white shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Live Sync Status Card -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold">Cross-Device Sync Code</span>
+                    <span id="modalSyncStatusPill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-500">Device Saved</span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Use the same <strong>Sync Code</strong> on your iPhone, iPad, and laptop to keep every set, weight, swap, and note synced automatically in real time.
+                </p>
+
+                <!-- Active Sync Code Display & Copy -->
+                <div class="flex items-center gap-2">
+                    <div class="flex-1 px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 font-mono text-xs font-bold tracking-wider text-brand-500 select-all truncate" id="activeSyncCodeDisplay">
+                        Generating...
+                    </div>
+                    <button onclick="copySyncCode()" class="px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold shrink-0 transition active:scale-95">
+                        Copy
+                    </button>
+                </div>
+
+                <!-- Enter Existing Sync Code Form -->
+                <div class="pt-2 border-t border-slate-200/70 dark:border-zinc-800/80 space-y-2">
+                    <label for="linkSyncCodeInput" class="block text-[11px] font-bold text-slate-600 dark:text-zinc-300">
+                        Have a Sync Code from another device? Paste it here:
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input id="linkSyncCodeInput" type="text" placeholder="e.g., CYCLE-8492-PRO" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-mono uppercase focus:outline-none focus:border-brand-500">
+                        <button onclick="applyLinkedSyncCode()" class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shrink-0 transition active:scale-95">
+                            Link Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instant File Backup & Restore -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 space-y-2.5">
+                <div>
+                    <span class="text-xs font-extrabold block">Full Backup File (.json)</span>
+                    <span class="text-[11px] text-slate-500 dark:text-zinc-400">Save an exact snapshot to iCloud Drive / Files or restore on any browser.</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="downloadJsonBackup()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold transition active:scale-95">
+                        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <span>Download Backup</span>
+                    </button>
+                    <label class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold cursor-pointer transition active:scale-95">
+                        <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        <span>Restore File</span>
+                        <input type="file" accept=".json,application/json" onchange="restoreJsonBackup(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1664,10 +1732,60 @@
         let auth = null;
         let currentUser = null;
         let saveTimeout = null;
+        let unsubscribeSnapshot = null;
+        let activeSyncCode = null;
 
         const LOCAL_STORAGE_KEY = 'gym_tracker_9week_logs_v1';
         const LOCAL_SWAPS_KEY = 'gym_tracker_9week_swaps_v1';
+        const LOCAL_SYNC_CODE_KEY = 'gym_tracker_9week_sync_code_v1';
         const THEME_STORAGE_KEY = 'gym_tracker_theme_v1';
+
+        function getOrCreateSyncCode() {
+            let code = localStorage.getItem(LOCAL_SYNC_CODE_KEY);
+            if (!code) {
+                const randPart = Math.random().toString(36).substring(2, 6).toUpperCase();
+                const numPart = Math.floor(1000 + Math.random() * 9000);
+                code = `CYCLE-${numPart}-${randPart}`;
+                localStorage.setItem(LOCAL_SYNC_CODE_KEY, code);
+            }
+            return code;
+        }
+
+        function sanitizeSyncCode(raw) {
+            return raw.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        }
+
+        function attachCloudListener(appId) {
+            if (!db || !currentUser || !activeSyncCode) return;
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+
+            // RULE 1: Strict shared public collection path keyed by private Sync Code so any linked device syncs live
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'syncedCycles', activeSyncCode);
+            unsubscribeSnapshot = onSnapshot(docRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const data = snapshot.data();
+                    const remoteData = data.logs || {};
+                    const remoteSwaps = data.swaps || {};
+                    userLogs = { ...userLogs, ...remoteData };
+                    userSwaps = { ...userSwaps, ...remoteSwaps };
+                    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(userLogs));
+                    localStorage.setItem(LOCAL_SWAPS_KEY, JSON.stringify(userSwaps));
+                    renderWeekSelector();
+                    renderWorkout();
+                    updateProgressBars();
+                } else {
+                    // Seed cloud document with current local logs if this code is brand new
+                    persistLogs();
+                }
+                updateSyncBadge("Cloud Synced", "bg-emerald-500");
+            }, (error) => {
+                console.error("Firestore listener error:", error);
+                updateSyncBadge("Device Saved", "bg-sky-500");
+            });
+        }
 
         // Initialize Theme
         function initTheme() {
@@ -1686,6 +1804,10 @@
 
         // Initialize Firebase Persistence with Graceful Fallback
         async function initPersistence() {
+            activeSyncCode = getOrCreateSyncCode();
+            const codeDisplay = document.getElementById('activeSyncCodeDisplay');
+            if (codeDisplay) codeDisplay.textContent = activeSyncCode;
+
             // Load local cache first for zero-latency UI
             try {
                 const cached = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -1717,25 +1839,7 @@
 
                     currentUser = auth.currentUser;
                     if (currentUser) {
-                        updateSyncBadge("Cloud Synced", "bg-emerald-500");
-                        // RULE 1: Strict private user path
-                        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'workoutLogs', 'cycleData');
-                        onSnapshot(docRef, (snapshot) => {
-                            if (snapshot.exists()) {
-                                const data = snapshot.data();
-                                const remoteData = data.logs || {};
-                                const remoteSwaps = data.swaps || {};
-                                userLogs = { ...userLogs, ...remoteData };
-                                userSwaps = { ...userSwaps, ...remoteSwaps };
-                                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(userLogs));
-                                localStorage.setItem(LOCAL_SWAPS_KEY, JSON.stringify(userSwaps));
-                                renderWorkout();
-                                updateProgressBars();
-                            }
-                        }, (error) => {
-                            console.error("Firestore listener error:", error);
-                            updateSyncBadge("Offline Mode", "bg-amber-400");
-                        });
+                        attachCloudListener(appId);
                     }
                 } else {
                     updateSyncBadge("Device Saved", "bg-sky-500");
@@ -1749,9 +1853,13 @@
         function updateSyncBadge(text, dotColorClass) {
             const syncText = document.getElementById('syncText');
             const syncDot = document.getElementById('syncDot');
+            const modalPill = document.getElementById('modalSyncStatusPill');
             if (syncText && syncDot) {
                 syncText.textContent = text;
                 syncDot.className = `w-1.5 h-1.5 rounded-full ${dotColorClass}`;
+            }
+            if (modalPill) {
+                modalPill.textContent = text;
             }
         }
 
@@ -1765,13 +1873,13 @@
             }
 
             // Debounced Cloud save
-            if (db && currentUser) {
+            if (db && currentUser && activeSyncCode) {
                 updateSyncBadge("Saving...", "bg-amber-400");
                 clearTimeout(saveTimeout);
                 saveTimeout = setTimeout(async () => {
                     try {
                         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-gym-tracker';
-                        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'workoutLogs', 'cycleData');
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'syncedCycles', activeSyncCode);
                         await setDoc(docRef, { logs: userLogs, swaps: userSwaps, updatedAt: Date.now() }, { merge: true });
                         updateSyncBadge("Cloud Synced", "bg-emerald-500");
                     } catch (err) {
@@ -1781,6 +1889,104 @@
                 }, 600);
             }
         }
+
+        window.openSyncModal = function() {
+            const codeDisplay = document.getElementById('activeSyncCodeDisplay');
+            if (codeDisplay) codeDisplay.textContent = activeSyncCode || getOrCreateSyncCode();
+            document.getElementById('syncModal').classList.remove('hidden');
+        };
+
+        window.closeSyncModal = function() {
+            document.getElementById('syncModal').classList.add('hidden');
+        };
+
+        window.copySyncCode = function() {
+            const code = activeSyncCode || getOrCreateSyncCode();
+            const textarea = document.createElement("textarea");
+            textarea.value = code;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast(`Copied ${code}`);
+            } catch (e) {
+                showToast("Unable to copy code");
+            }
+            document.body.removeChild(textarea);
+        };
+
+        window.applyLinkedSyncCode = function() {
+            const input = document.getElementById('linkSyncCodeInput');
+            if (!input) return;
+            const cleaned = sanitizeSyncCode(input.value);
+            if (cleaned.length < 4) {
+                showToast("Enter a valid Sync Code");
+                return;
+            }
+            activeSyncCode = cleaned;
+            localStorage.setItem(LOCAL_SYNC_CODE_KEY, activeSyncCode);
+            const codeDisplay = document.getElementById('activeSyncCodeDisplay');
+            if (codeDisplay) codeDisplay.textContent = activeSyncCode;
+            input.value = "";
+
+            if (db && currentUser) {
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-gym-tracker';
+                attachCloudListener(appId);
+                showToast(`Linked to ${activeSyncCode}`);
+            } else {
+                showToast(`Code saved: ${activeSyncCode}`);
+            }
+        };
+
+        window.downloadJsonBackup = function() {
+            const payload = {
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                syncCode: activeSyncCode,
+                logs: userLogs,
+                swaps: userSwaps
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", `workout_tracker_backup_${new Date().toISOString().slice(0, 10)}.json`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("Backup file downloaded");
+        };
+
+        window.restoreJsonBackup = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && typeof parsed.logs === "object") {
+                        userLogs = parsed.logs || {};
+                        userSwaps = parsed.swaps || {};
+                        persistLogs();
+                        renderWeekSelector();
+                        renderWorkout();
+                        updateProgressBars();
+                        closeSyncModal();
+                        showToast("Workout backup restored!");
+                    } else {
+                        showToast("Invalid backup file format");
+                    }
+                } catch (err) {
+                    console.error("Restore parse error:", err);
+                    showToast("Could not read backup file");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        };
 
         // Helper: Scale weight cleanly to nearest 2.5 lb increment
         function computeScaledWeight(baseWeight, scale, isBodyweight) {
